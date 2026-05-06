@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  --color-bg:       #0A0A0F;
+  --color-surface:  #16163a;
+  --color-border:   rgba(79, 110, 247, 0.15);
+  --color-neon:     #4F6EF7;
+  --color-violet:   #8B5CF6;
+}
+
+/* ── Typography ─────────────────────────────────── */
+.font-display { font-family: var(--font-display); }
+.font-body    { font-family: var(--font-body); }
+.font-mono    { font-family: var(--font-mono); }
+
+/* ── Scrollbar ──────────────────────────────────── */
+::-webkit-scrollbar        { width: 6px; height: 6px; }
+::-webkit-scrollbar-track  { background: #0A0A0F; }
+::-webkit-scrollbar-thumb  { background: #2a2a52; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #4F6EF7; }
+
+/* ── Noise grain overlay ─────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* ── Glassmorphism card ──────────────────────────── */
+.glass {
+  background: rgba(22, 22, 58, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(79, 110, 247, 0.12);
+}
+
+/* ── Gradient text ──────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #4F6EF7 0%, #8B5CF6 50%, #06B6D4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Neon glow button ────────────────────────────── */
+.btn-neon {
+  position: relative;
+  background: linear-gradient(135deg, #4F6EF7, #8B5CF6);
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 500;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-neon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #4F6EF7, #8B5CF6);
+  filter: blur(20px);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.btn-neon:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 30px rgba(79, 110, 247, 0.4);
+}
+
+.btn-neon:hover::before { opacity: 0.3; }
+.btn-neon:active { transform: translateY(0px); }
+
+/* ── NFT card hover ─────────────────────────────── */
+.nft-card {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s;
+}
+
+.nft-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 20px 60px rgba(79, 110, 247, 0.2);
+}
+
+/* ── Shimmer skeleton ───────────────────────────── */
+.shimmer {
+  background: linear-gradient(90deg, #16163a 25%, #2a2a52 50%, #16163a 75%);
+  background-size: 400% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* ── dapp-kit modal overrides ───────────────────── */
+[data-radix-popper-content-wrapper] {
+  z-index: 9999 !important;
+}

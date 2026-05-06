@@ -1,0 +1,33 @@
+# Node
+node_modules/
+.npm
+
+# Next.js
+frontend/.next/
+frontend/out/
+frontend/.vercel/
+
+# Env
+frontend/.env.local
+frontend/.env.production
+frontend/.env
+
+# Build outputs
+frontend/dist/
+.vercel/
+
+# Move build
+move/build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
